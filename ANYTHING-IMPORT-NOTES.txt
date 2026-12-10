@@ -1,0 +1,7 @@
+IMPORT NOTES (10 Dec 2026)
+Exported from Anything.com. Reference code only; read before porting.
+Build check: FAILS (1 error: missing component)
+Contains: 24 pages, 30 API routes: onboarding 18+, people, groups, events, near/<suburb> pages, connections, messages, safety, admin.
+Recommendation: STANDALONE: neighborlocal.community (owned, no site yet). Prompt 12.
+Secret files were removed from this copy. Originals are in /root/backups/anything/all25-20261210/ (root only).
+See /workspace/trae-prompts/anything-merge-20261210/SUMMARY.txt on the main box.
