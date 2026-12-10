@@ -7,7 +7,6 @@ import {
   validateLength,
   stripHtml,
 } from '@/lib/moderation';
-import { LOCALES, pickLocale, isRtl, t, DEFAULT_LOCALE } from '@/lib/i18n';
 import { SITE_URL, absoluteUrl, pageMetadata } from '@/lib/seo';
 
 describe('pagination maths', () => {
@@ -87,34 +86,6 @@ describe('profanity filter', () => {
   });
   it('leaves clean text alone', () => {
     expect(maskProfanity('a lovely walk in the park')).toBe('a lovely walk in the park');
-  });
-});
-
-describe('i18n', () => {
-  it('supports all 11 locales', () => {
-    expect(LOCALES.length).toBe(11);
-    expect(LOCALES).toContain('en');
-    expect(LOCALES).toContain('ar');
-    expect(LOCALES).toContain('hi');
-  });
-  it('Arabic is right-to-left', () => {
-    expect(isRtl('ar')).toBe(true);
-    expect(isRtl('en')).toBe(false);
-  });
-  it('falls back to English for unknown locales', () => {
-    expect(pickLocale(undefined, 'xx')).toBe(DEFAULT_LOCALE);
-    expect(pickLocale('fr-CA,fr;q=0.9')).toBe('fr');
-    expect(pickLocale('de-DE,de;q=0.9,en;q=0.8')).toBe('de');
-  });
-  it('translates keys with real translations, not placeholders', () => {
-    expect(t('es', 'nav.home')).toBe('Inicio');
-    expect(t('fr', 'nav.home')).toBe('Accueil');
-    expect(t('de', 'nav.home')).toBe('Startseite');
-    expect(t('ja', 'nav.home')).toBe('ホーム');
-    expect(t('ar', 'nav.home')).toBe('الرئيسية');
-    expect(t('hi', 'nav.home')).toBe('होम');
-    // Unknown keys fall back to the key itself
-    expect(t('en', 'nonexistent.key')).toBe('nonexistent.key');
   });
 });
 

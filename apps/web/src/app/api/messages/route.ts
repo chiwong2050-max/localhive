@@ -1,5 +1,6 @@
 import sql from '@/app/api/utils/sql';
 import { getFullUser } from '@/lib/server';
+import { maskProfanity, hasProfanity } from '@/lib/moderation';
 import { MESSAGES_ENABLED } from '@/lib/features';
 
 const MESSAGE_MAX = 1000;
