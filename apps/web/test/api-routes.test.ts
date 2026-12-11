@@ -8,6 +8,8 @@ import { GET as groupsGET, POST as groupsPOST } from '@/app/api/groups/route';
 import { GET as eventsGET, POST as eventsPOST } from '@/app/api/events/route';
 import { GET as placesGET } from '@/app/api/places/route';
 import { POST as feedbackPOST } from '@/app/api/feedback/route';
+import { GET as messagesGET, POST as messagesPOST } from '@/app/api/messages/route';
+import { MESSAGES_ENABLED } from '@/lib/features';
 
 const mock = sql as unknown as ReturnType<typeof makeSqlMock>;
 
@@ -32,7 +34,8 @@ describe('GET /api/groups', () => {
 
   it('rounds distance to the nearest km', async () => {
     mock.__setRows((text) => {
-      if (text.includes('COUNT(*)')) return [{ c: 1 }];
+      if (text.includes('FROM places')) return [{ latitude: -37.8, longitude: 144.96 }];
+      if (text.includes('COUNT(*)::int AS c FROM groups')) return [{ c: 1 }];
       return [{ id: 1, slug: 'x', name: 'X', member_count: 1, distance_km: 4.6 }];
     });
     const res = await groupsGET(makeRequest('http://localhost/api/groups?near=Carlton 3053'));
@@ -151,8 +154,33 @@ describe('POST /api/feedback', () => {
     );
     expect(res.status).toBe(200);
     const inserts = mock.__queries.filter((q) =>
-      q.text.toUpperCase().includes('INSERT INTO feedback')
+      q.text.toUpperCase().includes('INSERT INTO FEEDBACK')
     );
     expect(inserts.length).toBe(1);
+  });
+});
+
+describe('messages feature flag', () => {
+  it('keeps messages off while MESSAGES_ENABLED is false', async () => {
+    expect(MESSAGES_ENABLED).toBe(false);
+
+    const getRes = await messagesGET(makeRequest('http://localhost/api/messages'));
+    expect(getRes.status).toBe(404);
+    expect((await getRes.json()).error).toContain('turned off');
+
+    const postRes = await messagesPOST(
+      makeRequest('http://localhost/api/messages', {
+        method: 'POST',
+        body: { to: 'someone', body: 'hello' },
+      })
+    );
+    expect(postRes.status).toBe(404);
+    expect((await postRes.json()).error).toContain('turned off');
+
+    // Nothing should have been written to the messages table
+    const inserts = mock.__queries.filter((q) =>
+      q.text.toUpperCase().includes('INSERT INTO messages')
+    );
+    expect(inserts.length).toBe(0);
   });
 });

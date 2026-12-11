@@ -22,6 +22,5 @@
   },
   "scripts": {
     "db:setup": "node scripts/setup-dev-database.mjs"
-  },
-  "dependencies": {}
+  }
 }

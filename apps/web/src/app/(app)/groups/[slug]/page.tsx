@@ -7,6 +7,8 @@ export const revalidate = 300;
 
 type Props = { params: Promise<{ slug: string }> };
 
+type GroupShape = { name: string; description: string; suburb: string; category: string };
+
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   try {
@@ -34,11 +36,11 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function GroupPage({ params }: Props) {
   const { slug } = await params;
-  let group: { name: string; description: string; suburb: string; category: string } | null = null;
+  let group: GroupShape | null = null;
   try {
     const rows =
       await sql`SELECT name, description, suburb, category FROM groups WHERE slug = ${slug} AND visibility = 'public' LIMIT 1`;
-    group = (rows[0] as typeof group) ?? null;
+    group = (rows[0] as GroupShape | undefined) ?? null;
   } catch {
     /* not found */
   }

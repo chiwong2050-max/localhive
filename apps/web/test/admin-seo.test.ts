@@ -5,8 +5,8 @@ vi.mock('@/app/api/utils/sql', () => ({ default: makeSqlMock() }));
 
 import sql from '@/app/api/utils/sql';
 import { GET as adminGET } from '@/app/api/admin/route';
-import { GET as sitemap } from '@/app/sitemap';
-import { robots } from '@/app/robots';
+import sitemap from '@/app/sitemap';
+import robots from '@/app/robots';
 import { GET as llmsGET } from '@/app/llms.txt/route';
 
 const mock = sql as unknown as ReturnType<typeof makeSqlMock>;

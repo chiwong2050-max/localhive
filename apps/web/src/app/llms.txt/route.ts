@@ -1,6 +1,6 @@
 import { SITE_URL } from '@/lib/seo';
 
-export default function llms() {
+export async function GET() {
   const content = `# LocalHive
 
 > LocalHive is a free, family-friendly neighbourhood community web app for adults 18 and over. It helps people meet nearby neighbours through shared interests, join local interest groups, and create or join small local events. Privacy and safety come first: profiles show suburb and approximate distance only, never exact addresses.

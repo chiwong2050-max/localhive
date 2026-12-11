@@ -35,7 +35,7 @@ export async function GET() {
   return Response.json({
     inviteCode: rows[0]?.invite_code ?? null,
     invitedCount: count,
-    invited: invited.map((r: { id: string; created_at: string }) => ({
+    invited: invited.map((r) => ({
       joined: r.created_at,
       month: new Date(r.created_at).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' }),
     })),

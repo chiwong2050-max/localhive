@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { getSafeCallbackUrl } from './safe-callback-url';
 
 const origin = 'https://habits.example.com';

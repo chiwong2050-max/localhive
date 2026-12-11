@@ -185,13 +185,13 @@ export default function PeoplePage() {
                         <ShieldCheck
                           size={15}
                           className="shrink-0 text-[#0F6B5C]"
-                          title="Reviewed by moderators"
+                          aria-label="Reviewed by moderators"
                         />
                       ) : (
                         <BadgeCheck
                           size={15}
                           className="shrink-0 text-[#F7B32B]"
-                          title="Email verified"
+                          aria-label="Email verified"
                         />
                       ))}
                   </p>

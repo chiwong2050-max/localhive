@@ -1,5 +1,6 @@
 import sql from '@/app/api/utils/sql';
 import { getFullUser } from '@/lib/server';
+import { maskProfanity, hasProfanity } from '@/lib/moderation';
 
 const POST_MAX = 1000;
 
@@ -68,7 +69,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   const events = await sql`
     SELECT e.slug, e.title, e.start_at, e.venue_text FROM events e WHERE e.group_id = ${group.id} AND e.status = 'published' AND e.start_at > NOW() ORDER BY e.start_at LIMIT 20`;
 
-  const myRoleRow = members.find((m: { id: string }) => m.id === me.user.id);
+  const myRoleRow = members.find((m) => m.id === me.user.id);
   const myRole = myRoleRow ? (myRoleRow as { role: string }).role : null;
 
   return Response.json({

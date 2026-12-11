@@ -7,6 +7,14 @@ export const revalidate = 300;
 
 type Props = { params: Promise<{ slug: string }> };
 
+type EventShape = {
+  title: string;
+  description: string;
+  start_at: string;
+  end_at: string | null;
+  venue_text: string;
+};
+
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   try {
@@ -41,17 +49,11 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function EventPage({ params }: Props) {
   const { slug } = await params;
-  let event: {
-    title: string;
-    description: string;
-    start_at: string;
-    end_at: string | null;
-    venue_text: string;
-  } | null = null;
+  let event: EventShape | null = null;
   try {
     const rows =
       await sql`SELECT title, description, start_at, end_at, venue_text FROM events WHERE slug = ${slug} AND status = 'published' LIMIT 1`;
-    event = (rows[0] as typeof event) ?? null;
+    event = (rows[0] as EventShape | undefined) ?? null;
   } catch {
     /* not found */
   }

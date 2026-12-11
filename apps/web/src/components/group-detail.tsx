@@ -43,7 +43,7 @@ const POST_MAX = 1000;
 export function GroupDetail() {
   const { slug } = useParams<{ slug: string }>();
   const qc = useQueryClient();
-  const [tab, setTab] = useState<'about' | 'members' | 'posts' | 'events'>('about');
+  const [tab, setTab] = useState<'about' | 'members' | 'posts' | 'events' | 'planning'>('about');
   const [post, setPost] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [dateTexts, setDateTexts] = useState<Record<string, string>>({});
@@ -122,7 +122,7 @@ export function GroupDetail() {
       />
       <h1 className="text-2xl font-extrabold text-[#0F6B5C]">{g.name}</h1>
       <div className="mt-2">
-        <ShareButton path={`/groups/${g.slug}`} label="Share this group" />
+        <ShareButton url={window.location.href} title={g.name} />
       </div>
       <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-gray-600">
         {g.category && (

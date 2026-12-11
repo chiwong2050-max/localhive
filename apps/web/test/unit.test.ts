@@ -8,6 +8,7 @@ import {
   stripHtml,
 } from '@/lib/moderation';
 import { SITE_URL, absoluteUrl, pageMetadata } from '@/lib/seo';
+import { haversineKm } from '@/lib/server';
 
 describe('pagination maths', () => {
   it('PAGE_SIZE is a positive number', () => {
@@ -45,8 +46,7 @@ describe('distance rounding', () => {
 });
 
 describe('haversine formula', () => {
-  it('produces a valid SQL expression', async () => {
-    const { haversineKm } = await import('@/lib/server');
+  it('produces a valid SQL expression', () => {
     const expr = haversineKm(-37.8, 144.9, 'g.latitude', 'g.longitude');
     expect(expr).toContain('6371');
     expect(expr).toContain('g.latitude');

@@ -281,6 +281,10 @@ export function useProfileForm() {
       max_visibility_km: number;
       show_distance: boolean;
       is_paused: boolean;
+      verification_level: string;
+      is_suspended: boolean;
+      suspension_reason: string | null;
+      suspended_until: string | null;
     } | null;
   }>({
     queryKey: ['profile'],

@@ -32,22 +32,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const events =
       await sql`SELECT slug, created_at FROM events WHERE status = 'published' ORDER BY created_at DESC LIMIT 2000`;
 
-    const groupUrls: MetadataRoute.Sitemap = groups.map(
-      (g: { slug: string; created_at: string }) => ({
-        url: `${SITE_URL}/groups/${g.slug}`,
-        lastModified: g.created_at,
-        changeFrequency: 'weekly' as const,
-        priority: 0.7,
-      })
-    );
-    const eventUrls: MetadataRoute.Sitemap = events.map(
-      (e: { slug: string; created_at: string }) => ({
-        url: `${SITE_URL}/events/${e.slug}`,
-        lastModified: e.created_at,
-        changeFrequency: 'weekly' as const,
-        priority: 0.7,
-      })
-    );
+    const groupUrls: MetadataRoute.Sitemap = groups.map((g) => ({
+      url: `${SITE_URL}/groups/${g.slug}`,
+      lastModified: g.created_at,
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    }));
+    const eventUrls: MetadataRoute.Sitemap = events.map((e) => ({
+      url: `${SITE_URL}/events/${e.slug}`,
+      lastModified: e.created_at,
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    }));
 
     return [...staticPages, ...interestUrls, ...groupUrls, ...eventUrls].slice(
       0,
