@@ -31,7 +31,7 @@ type SpeechRecognitionLike = {
 export function PlacePicker({
   value,
   onChange,
-  placeholder = 'Type a suburb or postcode, e.g. Carlton 3053',
+  placeholder = 'Type a city, neighbourhood or postcode (e.g. London, Austin, Melbourne)',
   label,
 }: {
   value: string;

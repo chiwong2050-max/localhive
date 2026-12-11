@@ -27,7 +27,7 @@ const GROUPS: { heading: string; faqs: { q: string; a: string }[] }[] = [
       },
       {
         q: 'Which areas does LocalHive cover?',
-        a: 'LocalHive covers neighbourhoods in Australia, New Zealand, the United Kingdom and the United States. You pick your suburb or postcode from a list when you join.',
+        a: 'LocalHive works in neighbourhoods worldwide. You pick your city, neighbourhood or postcode from a list when you join.',
       },
     ],
   },

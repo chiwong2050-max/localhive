@@ -78,7 +78,9 @@ export default function SafetyPage() {
       <section className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4">
         <h2 className="font-bold text-red-700">In an emergency</h2>
         <p className="mt-1 text-sm text-red-700">
-          Call your local emergency number first. Then report the person to us.
+          Call your local emergency number first — whoever you are, wherever you are. Then report the
+          person to us. The numbers below are common examples; always use the number for the country
+          you are in.
         </p>
         <ul className="mt-2 grid grid-cols-1 gap-1 text-sm text-red-800 sm:grid-cols-2">
           {EMERGENCY.map((e) => (
@@ -87,6 +89,10 @@ export default function SafetyPage() {
             </li>
           ))}
         </ul>
+        <p className="mt-2 text-sm text-red-800">
+          Everywhere else, use your country&rsquo;s local emergency number. If you are not sure what
+          it is, look it up before you need it.
+        </p>
       </section>
 
       <p className="mt-4 text-sm text-gray-700">

@@ -11,7 +11,7 @@ const POINTS: { t: string; d: string }[] = [
     d: 'LocalHive is for adults. Everyone confirms they are 18 or older when they sign up.',
   },
   {
-    t: 'Neighbourhood-scale, not worldwide',
+    t: 'Neighbourhood-scale',
     d: 'People, groups and events centre on your suburb, so you meet neighbours rather than strangers from far away.',
   },
   {
@@ -56,9 +56,8 @@ export default function AboutPage() {
 
       <h2 className="mt-6 text-lg font-bold text-[#0F6B5C]">Where LocalHive works</h2>
       <p className="mt-2 text-gray-700">
-        LocalHive covers neighbourhoods in Australia, New Zealand, the United Kingdom and the United
-        States. When you join, you pick your suburb or postcode from a list, so the areas you see are
-        always near you.
+        LocalHive works in neighbourhoods worldwide. When you join, you pick your city,
+        neighbourhood or postcode from a list, so the areas you see are always near you.
       </p>
 
       <h2 className="mt-6 text-lg font-bold text-[#0F6B5C]">How to get started</h2>

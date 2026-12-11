@@ -111,7 +111,7 @@ export default function HomePage() {
             value={near}
             onChange={setNear}
             label="Your area"
-            placeholder="Type a suburb or postcode, e.g. Carlton 3053"
+            placeholder="Type a city, neighbourhood or postcode (e.g. London, Austin, Melbourne)"
           />
           <div className="mt-4 flex flex-col gap-4">
             <div>

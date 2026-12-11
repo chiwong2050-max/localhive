@@ -221,7 +221,7 @@ function EventsInner() {
               setNear(v);
               setPage(1);
             }}
-            placeholder="Near a suburb or postcode, e.g. Carlton 3053"
+            placeholder="Type a city, neighbourhood or postcode (e.g. London, Austin, Melbourne)"
           />
           <select
             value={dateFilter}
