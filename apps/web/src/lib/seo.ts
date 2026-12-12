@@ -27,6 +27,8 @@ export type PageSeo = {
   path: string;
   noindex?: boolean;
   ogType?: 'website' | 'article' | 'profile';
+  /** Absolute social image. Only pass it when the page really has one. */
+  ogImage?: { url: string; width: number; height: number };
 };
 
 /** Build Next.js metadata for a page, with canonical, OG and Twitter tags. */
@@ -36,6 +38,7 @@ export function pageMetadata({
   path,
   noindex = false,
   ogType = 'website',
+  ogImage,
 }: PageSeo) {
   const url = absoluteUrl(path);
   const fullTitle = title.length < 60 ? title : title.slice(0, 57) + '…';
@@ -52,11 +55,13 @@ export function pageMetadata({
       siteName: SITE_NAME,
       type: ogType,
       locale: 'en_AU',
+      ...(ogImage ? { images: [{ ...ogImage }] } : {}),
     },
     twitter: {
-      card: 'summary' as const,
+      card: ogImage ? ('summary_large_image' as const) : ('summary' as const),
       title: fullTitle,
       description: fullDesc,
+      ...(ogImage ? { images: [ogImage.url] } : {}),
     },
   };
 }

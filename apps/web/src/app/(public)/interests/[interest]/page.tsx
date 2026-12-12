@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import sql from '@/app/api/utils/sql';
 import { pageMetadata } from '@/lib/seo';
+import { pieSlug, pieSideUrl, pieOgUrl, getPieManifest } from '@/lib/pie';
+import { PieSideImage } from '@/components/pie-side-image';
 import { BreadcrumbJsonLd } from '@/components/json-ld';
 import { PAGE_SIZE } from '@/lib/constants';
 
@@ -11,16 +13,25 @@ type Props = { params: Promise<{ interest: string }> };
 export async function generateMetadata({ params }: Props) {
   const { interest } = await params;
   const label = decodeURIComponent(interest);
+  const slug = pieSlug(`/interests/${interest}`);
+  const manifest = await getPieManifest();
+  const hasCard = Boolean(manifest && slug in manifest);
   return pageMetadata({
     title: `${label} groups and events | LocalHive`,
     description: `Find ${label.toLowerCase()} groups and events near you on LocalHive. Free to join, suburb-level privacy, adults 18+.`,
     path: `/interests/${interest}`,
+    ogImage: hasCard ? { url: pieOgUrl(slug), width: 1200, height: 630 } : undefined,
   });
 }
 
 export default async function InterestPage({ params }: Props) {
   const { interest } = await params;
   const label = decodeURIComponent(interest);
+
+  // Server-rendered illustrated header image, only when its card exists.
+  const slug = pieSlug(`/interests/${interest}`);
+  const manifest = await getPieManifest();
+  const card = manifest?.[slug];
 
   let groups: { slug: string; name: string; suburb: string; member_count: number }[] = [];
   let events: { slug: string; title: string; start_at: string; going_count: number }[] = [];
@@ -59,6 +70,12 @@ export default async function InterestPage({ params }: Props) {
         ]}
       />
       <h1 className="text-2xl font-extrabold text-[#0F6B5C]">{label} near you</h1>
+      {card && (
+        <PieSideImage
+          src={pieSideUrl(slug)}
+          alt={card.alt || `${label} - illustrated header image`}
+        />
+      )}
       <p className="mt-2 text-gray-700">
         {groupTotal} {label.toLowerCase()} group{groupTotal === 1 ? '' : 's'} and {eventTotal}{' '}
         upcoming {label.toLowerCase()} event{eventTotal === 1 ? '' : 's'}.
