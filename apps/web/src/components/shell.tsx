@@ -244,6 +244,9 @@ export function Footer({ page }: { page: string }) {
     <footer className="mt-10 border-t border-[#eee2c8] bg-[#fffaf0]">
       <div className="mx-auto max-w-5xl px-4 py-6 pb-24 md:pb-6">
         <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+          <Link href="/about" className="underline">
+            About
+          </Link>
           <Link href="/safety" className="underline">
             Safety Centre
           </Link>
