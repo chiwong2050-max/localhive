@@ -267,6 +267,25 @@ export function Footer({ page }: { page: string }) {
           </Link>
         </div>
         <FeedbackForm page={page} />
+        <nav aria-label="Related free apps" className="mt-4 text-xs text-gray-500 print:hidden">
+          <span>Related free apps: </span>
+          <a href="https://localeventfinder.community/" className="underline">
+            EventBeacon
+          </a>{' '}
+          — free local events directory{' · '}
+          <a href="https://kindnessnearme.org/" className="underline">
+            KindnessNearMe
+          </a>{' '}
+          — community help and volunteer directory{' · '}
+          <a href="https://groopza.com/" className="underline">
+            Groopza
+          </a>{' '}
+          — plan a pizza outing with friends{' · '}
+          <a href="https://opencare.help/" className="underline">
+            OpenCare.help
+          </a>{' '}
+          — free and low-cost help near you
+        </nav>
         <p className="mt-4 text-xs text-gray-500">
           LocalHive — free, friendly and privacy-first. For adults 18 and over. Meet in public
           places.
