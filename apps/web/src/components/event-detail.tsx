@@ -8,8 +8,9 @@ import { MapPin, CalendarDays, Users, Download, ShieldAlert, XCircle } from 'luc
 import { ReportDialog } from '@/components/report-dialog';
 import { ShareButton } from '@/components/share-button';
 import { Breadcrumbs } from '@/components/breadcrumbs';
+import { SITE_URL } from '@/lib/seo';
 
-type EventDetail = {
+export type EventDetailData = {
   event: {
     id: number;
     slug: string;
@@ -34,7 +35,7 @@ type EventDetail = {
   isFull: boolean;
 };
 
-export function EventDetail() {
+export function EventDetail({ initialData }: { initialData?: EventDetailData }) {
   const { slug } = useParams<{ slug: string }>();
   const qc = useQueryClient();
   const [error, setError] = useState<string | null>(null);
@@ -45,8 +46,9 @@ export function EventDetail() {
     data,
     isLoading,
     error: loadError,
-  } = useQuery<EventDetail>({
+  } = useQuery<EventDetailData>({
     queryKey: ['event', slug],
+    placeholderData: initialData,
     queryFn: async () => {
       const res = await fetch(`/api/events/${slug}`);
       if (!res.ok) throw new Error('Could not load event');
@@ -120,6 +122,8 @@ export function EventDetail() {
 
   const e = data.event;
   const cancelled = e.status === 'cancelled';
+  const shareUrl =
+    typeof window === 'undefined' ? `${SITE_URL}/events/${e.slug}` : window.location.href;
 
   return (
     <div>
@@ -138,9 +142,12 @@ export function EventDetail() {
       <h1 className="text-2xl font-extrabold text-[#0F6B5C]">{e.title}</h1>
       <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-gray-600">
         {e.category && (
-          <span className="rounded-full bg-[#F7B32B]/25 px-2 py-0.5 font-semibold text-[#6b4e00]">
+          <Link
+            href={`/interests/${encodeURIComponent(e.category)}`}
+            className="rounded-full bg-[#F7B32B]/25 px-2 py-0.5 font-semibold text-[#6b4e00]"
+          >
             {e.category}
-          </span>
+          </Link>
         )}
         <span className="flex items-center gap-1">
           <CalendarDays size={14} /> {whenLabel}
@@ -219,7 +226,7 @@ export function EventDetail() {
         >
           <Download size={15} /> Add to calendar
         </a>
-        <ShareButton url={window.location.href} title={e.title} />
+        <ShareButton url={shareUrl} title={e.title} />
         {data.isOrganiser && !cancelled && (
           <button
             onClick={() => {

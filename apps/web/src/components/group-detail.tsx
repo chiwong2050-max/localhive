@@ -9,6 +9,7 @@ import { ReportDialog } from '@/components/report-dialog';
 import { DatePolls } from '@/components/date-polls';
 import { ShareButton } from '@/components/share-button';
 import { Breadcrumbs } from '@/components/breadcrumbs';
+import { SITE_URL } from '@/lib/seo';
 
 type Member = {
   id: string;
@@ -18,7 +19,7 @@ type Member = {
   role: string;
 };
 type Post = { id: number; body: string; created_at: string; author_name: string };
-type GroupDetail = {
+export type GroupDetailData = {
   group: {
     slug: string;
     name: string;
@@ -40,7 +41,7 @@ type GroupDetail = {
 
 const POST_MAX = 1000;
 
-export function GroupDetail() {
+export function GroupDetail({ initialData }: { initialData?: GroupDetailData }) {
   const { slug } = useParams<{ slug: string }>();
   const qc = useQueryClient();
   const [tab, setTab] = useState<'about' | 'members' | 'posts' | 'events' | 'planning'>('about');
@@ -52,8 +53,9 @@ export function GroupDetail() {
     data,
     isLoading,
     error: loadError,
-  } = useQuery<GroupDetail>({
+  } = useQuery<GroupDetailData>({
     queryKey: ['group', slug],
+    placeholderData: initialData,
     queryFn: async () => {
       const res = await fetch(`/api/groups/${slug}`);
       if (!res.ok) throw new Error('Could not load group');
@@ -98,6 +100,8 @@ export function GroupDetail() {
     );
 
   const g = data.group;
+  const shareUrl =
+    typeof window === 'undefined' ? `${SITE_URL}/groups/${g.slug}` : window.location.href;
   const isOwner = data.isOwner;
   const isHelper = data.myRole === 'helper';
   const canModerate = isOwner || isHelper;
@@ -122,13 +126,16 @@ export function GroupDetail() {
       />
       <h1 className="text-2xl font-extrabold text-[#0F6B5C]">{g.name}</h1>
       <div className="mt-2">
-        <ShareButton url={window.location.href} title={g.name} />
+        <ShareButton url={shareUrl} title={g.name} />
       </div>
       <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-gray-600">
         {g.category && (
-          <span className="rounded-full bg-[#F7B32B]/25 px-2 py-0.5 font-semibold text-[#6b4e00]">
+          <Link
+            href={`/interests/${encodeURIComponent(g.category)}`}
+            className="rounded-full bg-[#F7B32B]/25 px-2 py-0.5 font-semibold text-[#6b4e00]"
+          >
             {g.category}
-          </span>
+          </Link>
         )}
         <span className="flex items-center gap-1">
           <MapPin size={13} /> {g.suburb}

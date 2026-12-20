@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/seo';
 import { pieSlug, pieSideUrl, pieOgUrl, getPieManifest } from '@/lib/pie';
 import { PieSideImage } from '@/components/pie-side-image';
 import { BreadcrumbJsonLd } from '@/components/json-ld';
-import { PAGE_SIZE } from '@/lib/constants';
+import { INTERESTS, PAGE_SIZE } from '@/lib/constants';
 
 export const revalidate = 300;
 
@@ -140,6 +140,24 @@ export default async function InterestPage({ params }: Props) {
           </ul>
         </section>
       )}
+
+      <section aria-labelledby="explore-interests" className="mt-8 border-t border-[#eee2c8] pt-6">
+        <h2 id="explore-interests" className="text-lg font-bold text-[#0F6B5C]">
+          Explore other interests
+        </h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {INTERESTS.filter((i) => i.toLowerCase() !== label.toLowerCase()).map((i) => (
+            <li key={i}>
+              <Link
+                href={`/interests/${encodeURIComponent(i)}`}
+                className="inline-block rounded-full border border-[#eee2c8] px-3 py-1.5 text-sm font-semibold text-[#0F6B5C] hover:border-[#F7B32B]"
+              >
+                {i}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }
