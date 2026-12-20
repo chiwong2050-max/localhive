@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { MapPin, UserPlus, Check, BadgeCheck, ShieldCheck } from 'lucide-react';
 import { SearchBar, VoiceButton } from '@/components/search';
@@ -74,6 +75,35 @@ export default function PeoplePage() {
   return (
     <div>
       <h1 className="text-2xl font-extrabold text-[#0F6B5C]">People nearby</h1>
+
+      <p className="mt-2 max-w-2xl text-gray-700">
+        People nearby shows LocalHive members who have chosen to be discoverable. You only ever see
+        what they share: a display name, suburb, approximate distance and any interests you have in
+        common - never an exact address or location. Send a connection request with a short note;
+        chat opens only after they accept. Use the filters to narrow by interest, distance or
+        verification, or browse{' '}
+        <Link
+          href="/groups"
+          className="font-semibold text-[#0F6B5C] underline-offset-2 hover:underline"
+        >
+          groups
+        </Link>{' '}
+        and{' '}
+        <Link
+          href="/events"
+          className="font-semibold text-[#0F6B5C] underline-offset-2 hover:underline"
+        >
+          events
+        </Link>{' '}
+        instead. Everyone is 18+; read the{' '}
+        <Link
+          href="/safety"
+          className="font-semibold text-[#0F6B5C] underline-offset-2 hover:underline"
+        >
+          Safety Centre
+        </Link>{' '}
+        before meeting in person.
+      </p>
 
       <div className="mt-4 flex flex-col gap-3">
         <SearchBar

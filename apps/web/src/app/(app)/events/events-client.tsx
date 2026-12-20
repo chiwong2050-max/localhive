@@ -131,6 +131,35 @@ export function EventsClient({
         </button>
       </div>
 
+      <p className="mt-2 max-w-2xl text-gray-700">
+        LocalHive events are small, real-world gatherings - a park walk, a board game night, a
+        picnic or a coffee catch-up - created by members near you. Each listing shows the suburb and
+        start time; RSVP going or maybe, and the venue name is shared once you are going. Create
+        your own in a minute: pick a time, a public place and a category. It is all free and for
+        adults 18+. Looking for a regular crowd? Browse{' '}
+        <Link
+          href="/groups"
+          className="font-semibold text-[#0F6B5C] underline-offset-2 hover:underline"
+        >
+          local groups
+        </Link>
+        . Meet in public, tell a friend where you are going, and read the{' '}
+        <Link
+          href="/safety"
+          className="font-semibold text-[#0F6B5C] underline-offset-2 hover:underline"
+        >
+          Safety Centre
+        </Link>{' '}
+        and{' '}
+        <Link
+          href="/guidelines"
+          className="font-semibold text-[#0F6B5C] underline-offset-2 hover:underline"
+        >
+          Community Guidelines
+        </Link>
+        .
+      </p>
+
       {showCreate && (
         <form
           onSubmit={(e) => {

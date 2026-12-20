@@ -20,7 +20,14 @@ export async function generateMetadata({ params }: Props) {
     title: `${label} groups and events | LocalHive`,
     description: `Find ${label.toLowerCase()} groups and events near you on LocalHive. Free to join, suburb-level privacy, adults 18+.`,
     path: `/interests/${interest}`,
-    ogImage: hasCard ? { url: pieOgUrl(slug), width: 1200, height: 630 } : undefined,
+    ogImage: hasCard
+      ? {
+          url: pieOgUrl(slug),
+          width: 1200,
+          height: 630,
+          alt: `${label} groups and events on LocalHive`,
+        }
+      : undefined,
   });
 }
 

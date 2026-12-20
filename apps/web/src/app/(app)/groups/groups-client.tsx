@@ -98,6 +98,34 @@ export function GroupsClient({
         </button>
       </div>
 
+      <p className="mt-2 max-w-2xl text-gray-700">
+        LocalHive groups are small, friendly circles built around one shared interest - walking,
+        books, board games, gardening and more. Every group has a suburb, so you can see roughly how
+        close it is before you join. Join one to see its members and posts, or start your own in
+        under a minute. It is all free and for adults 18+. Prefer a one-off meet-up? Browse{' '}
+        <Link
+          href="/events"
+          className="font-semibold text-[#0F6B5C] underline-offset-2 hover:underline"
+        >
+          local events
+        </Link>
+        . Meet in public places, and read the{' '}
+        <Link
+          href="/safety"
+          className="font-semibold text-[#0F6B5C] underline-offset-2 hover:underline"
+        >
+          Safety Centre
+        </Link>{' '}
+        and{' '}
+        <Link
+          href="/guidelines"
+          className="font-semibold text-[#0F6B5C] underline-offset-2 hover:underline"
+        >
+          Community Guidelines
+        </Link>
+        .
+      </p>
+
       {showCreate && (
         <form
           onSubmit={(e) => {

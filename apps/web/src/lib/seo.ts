@@ -5,8 +5,7 @@
  * canonical host. Any trailing slash is stripped so URLs never double up.
  */
 function resolveSiteUrl(): string {
-  const raw =
-    process.env.APP_URL || process.env.SITE_URL || 'https://neighborlocal.community';
+  const raw = process.env.APP_URL || process.env.SITE_URL || 'https://neighborlocal.community';
   return raw.replace(/\/+$/, '');
 }
 
@@ -30,6 +29,7 @@ export const DEFAULT_OG_IMAGE = {
   url: absoluteUrl('/og-image.png'),
   width: 1200,
   height: 630,
+  alt: 'LocalHive logo: a golden honeycomb on a teal background',
 } as const;
 
 export type PageSeo = {
@@ -39,7 +39,7 @@ export type PageSeo = {
   noindex?: boolean;
   ogType?: 'website' | 'article' | 'profile';
   /** Absolute social image. Overrides the site default when the page has its own. */
-  ogImage?: { url: string; width: number; height: number };
+  ogImage?: { url: string; width: number; height: number; alt?: string };
 };
 
 /** Build Next.js metadata for a page, with canonical, OG and Twitter tags. */
@@ -55,6 +55,7 @@ export function pageMetadata({
   const fullTitle = title.length < 60 ? title : title.slice(0, 57) + '…';
   const fullDesc = description.length < 155 ? description : description.slice(0, 152) + '…';
   const image = ogImage ?? DEFAULT_OG_IMAGE;
+  const imageAlt = image.alt ?? `${fullTitle} share image`;
   return {
     title: fullTitle,
     description: fullDesc,
@@ -67,13 +68,13 @@ export function pageMetadata({
       siteName: SITE_NAME,
       type: ogType,
       locale: 'en_AU',
-      images: [{ url: image.url, width: image.width, height: image.height }],
+      images: [{ url: image.url, width: image.width, height: image.height, alt: imageAlt }],
     },
     twitter: {
       card: 'summary_large_image' as const,
       title: fullTitle,
       description: fullDesc,
-      images: [image.url],
+      images: [{ url: image.url, alt: imageAlt }],
     },
   };
 }

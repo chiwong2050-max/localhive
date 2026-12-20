@@ -101,18 +101,48 @@ describe('SEO config', () => {
     expect(meta.twitter.card).toBe('summary_large_image');
     expect(meta.robots).toEqual({ index: true, follow: true });
   });
-  it('adds a default share image when the page has none', () => {
+  it('adds a default share image with alt text when the page has none', () => {
     const meta = pageMetadata({ title: 'Test page', description: 'A test.', path: '/test' });
     expect(meta.openGraph.images).toEqual([
       {
         url: 'https://neighborlocal.community/og-image.png',
         width: 1200,
         height: 630,
+        alt: 'LocalHive logo: a golden honeycomb on a teal background',
       },
     ]);
-    expect(meta.twitter.images).toEqual(['https://neighborlocal.community/og-image.png']);
+    expect(meta.twitter.images).toEqual([
+      {
+        url: 'https://neighborlocal.community/og-image.png',
+        alt: 'LocalHive logo: a golden honeycomb on a teal background',
+      },
+    ]);
   });
-  it('keeps a page\u2019s own share image when one is passed', () => {
+  it('keeps a page\u2019s own share image and alt when one is passed', () => {
+    const meta = pageMetadata({
+      title: 'Test page',
+      description: 'A test.',
+      path: '/test',
+      ogImage: {
+        url: 'https://neighborlocal.community/_pie/x-og.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'X interest illustration',
+      },
+    });
+    expect(meta.openGraph.images).toEqual([
+      {
+        url: 'https://neighborlocal.community/_pie/x-og.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'X interest illustration',
+      },
+    ]);
+    expect(meta.twitter.images).toEqual([
+      { url: 'https://neighborlocal.community/_pie/x-og.jpg', alt: 'X interest illustration' },
+    ]);
+  });
+  it('falls back to the page title for alt text on a custom image', () => {
     const meta = pageMetadata({
       title: 'Test page',
       description: 'A test.',
@@ -120,13 +150,8 @@ describe('SEO config', () => {
       ogImage: { url: 'https://neighborlocal.community/_pie/x-og.jpg', width: 1200, height: 630 },
     });
     expect(meta.openGraph.images).toEqual([
-      {
-        url: 'https://neighborlocal.community/_pie/x-og.jpg',
-        width: 1200,
-        height: 630,
-      },
+      expect.objectContaining({ alt: 'Test page share image' }),
     ]);
-    expect(meta.twitter.images).toEqual(['https://neighborlocal.community/_pie/x-og.jpg']);
   });
   it('marks pages noindex when asked', () => {
     const meta = pageMetadata({ title: 'X', description: 'X', path: '/x', noindex: true });
