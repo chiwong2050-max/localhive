@@ -75,6 +75,11 @@ export default function BrowsePage() {
       />
       <h1 className="text-2xl font-extrabold text-[#0F6B5C]">Browse LocalHive</h1>
       <p className="mt-2 text-gray-700">Every section of the app in one place.</p>
+      <p className="mt-2 text-gray-700">
+        Use this page as a map of LocalHive: browse local groups and events, meet people nearby,
+        and read the safety advice before you meet in person. Everything is free, for adults 18+,
+        and shares only your suburb - never your exact address.
+      </p>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
         {SECTIONS.map((s) => (
           <li key={s.href}>

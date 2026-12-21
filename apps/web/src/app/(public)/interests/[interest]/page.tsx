@@ -88,6 +88,20 @@ export default async function InterestPage({ params }: Props) {
         upcoming {label.toLowerCase()} event{eventTotal === 1 ? '' : 's'}.
       </p>
 
+      <p className="mt-2 text-gray-700">
+        Meeting people who share your interest in {label.toLowerCase()} starts close to home. Join
+        a nearby group or event, chat in the app first, then meet in a public place such as a
+        café, park or library. Tell a friend where you are going, and never send money to someone
+        you met online - read the{' '}
+        <Link
+          href="/safety"
+          className="font-semibold text-[#0F6B5C] underline-offset-2 hover:underline"
+        >
+          Safety Centre
+        </Link>{' '}
+        before you meet in person.
+      </p>
+
       {empty && (
         <>
           <p className="mt-4 rounded-xl border border-dashed border-gray-300 p-6 text-center text-gray-600">
