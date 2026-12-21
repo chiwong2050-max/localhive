@@ -1,4 +1,5 @@
 import { listEvents } from '@/app/api/utils/listings';
+import { Breadcrumbs } from '@/components/breadcrumbs';
 import { InterestBrowse } from '@/components/interest-browse';
 import { EventsClient, type EventsData } from './events-client';
 
@@ -33,6 +34,12 @@ export default async function EventsPage({ searchParams }: Props) {
 
   return (
     <>
+      <Breadcrumbs
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Events', path: '/events' },
+        ]}
+      />
       <EventsClient
         initialData={initialData}
         initialDateTexts={initialDateTexts}

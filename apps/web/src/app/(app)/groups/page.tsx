@@ -1,4 +1,5 @@
 import { listGroups } from '@/app/api/utils/listings';
+import { Breadcrumbs } from '@/components/breadcrumbs';
 import { InterestBrowse } from '@/components/interest-browse';
 import { GroupsClient, type GroupsData } from './groups-client';
 
@@ -25,6 +26,12 @@ export default async function GroupsPage({ searchParams }: Props) {
 
   return (
     <>
+      <Breadcrumbs
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Groups', path: '/groups' },
+        ]}
+      />
       <GroupsClient initialData={initialData} initialQ={q} initialNear={near} />
       <InterestBrowse current="groups" />
     </>
