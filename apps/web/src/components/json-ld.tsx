@@ -50,6 +50,44 @@ export function BreadcrumbJsonLd({ items }: { items: { name: string; path: strin
   );
 }
 
+/** CollectionPage JSON-LD, with an ItemList of the entries shown on the page. */
+export function CollectionPageJsonLd({
+  name,
+  description,
+  path,
+  items = [],
+}: {
+  name: string;
+  description: string;
+  path: string;
+  items?: { name: string; path: string }[];
+}) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description,
+    url: `${SITE_URL}${path}`,
+    ...(items.length > 0
+      ? {
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: items.length,
+            itemListElement: items.map((item, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: item.name,
+              url: `${SITE_URL}${item.path}`,
+            })),
+          },
+        }
+      : {}),
+  };
+  return (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+  );
+}
+
 /** FAQPage JSON-LD built from the same data shown on the page. */
 export function FaqJsonLd({ faqs }: { faqs: { q: string; a: string }[] }) {
   const data = {

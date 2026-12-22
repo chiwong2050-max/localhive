@@ -1,5 +1,12 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { INTERESTS } from '@/lib/constants';
+
+export const metadata: Metadata = {
+  title: 'Page not found | LocalHive',
+  robots: { index: false, follow: false },
+  alternates: { canonical: null },
+};
 
 export default function NotFound() {
   return (

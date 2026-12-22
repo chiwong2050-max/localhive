@@ -3,7 +3,7 @@ import sql from '@/app/api/utils/sql';
 import { pageMetadata } from '@/lib/seo';
 import { pieSlug, pieSideUrl, pieOgUrl, getPieManifest } from '@/lib/pie';
 import { PieSideImage } from '@/components/pie-side-image';
-import { BreadcrumbJsonLd } from '@/components/json-ld';
+import { BreadcrumbJsonLd, CollectionPageJsonLd } from '@/components/json-ld';
 import { INTERESTS, PAGE_SIZE } from '@/lib/constants';
 
 export const revalidate = 300;
@@ -13,13 +13,14 @@ type Props = { params: Promise<{ interest: string }> };
 export async function generateMetadata({ params }: Props) {
   const { interest } = await params;
   const label = decodeURIComponent(interest);
+  const path = `/interests/${encodeURIComponent(label)}`;
   const slug = pieSlug(`/interests/${interest}`);
   const manifest = await getPieManifest();
   const hasCard = Boolean(manifest && slug in manifest);
   return pageMetadata({
     title: `${label} groups and events | LocalHive`,
     description: `Find ${label.toLowerCase()} groups and events near you on LocalHive. Free to join, suburb-level privacy, adults 18+.`,
-    path: `/interests/${interest}`,
+    path,
     ogImage: hasCard
       ? {
           url: pieOgUrl(slug),
@@ -34,6 +35,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function InterestPage({ params }: Props) {
   const { interest } = await params;
   const label = decodeURIComponent(interest);
+  const path = `/interests/${encodeURIComponent(label)}`;
 
   // Server-rendered illustrated header image, only when its card exists.
   const slug = pieSlug(`/interests/${interest}`);
@@ -68,13 +70,24 @@ export default async function InterestPage({ params }: Props) {
 
   const empty = groupTotal === 0 && eventTotal === 0;
 
+  const listedItems = [
+    ...groups.map((g) => ({ name: g.name, path: `/groups/${g.slug}` })),
+    ...events.map((e) => ({ name: e.title, path: `/events/${e.slug}` })),
+  ];
+
   return (
     <div className="mx-auto max-w-2xl">
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', path: '/' },
-          { name: label, path: `/interests/${interest}` },
+          { name: label, path },
         ]}
+      />
+      <CollectionPageJsonLd
+        name={`${label} groups and events`}
+        description={`Find ${label.toLowerCase()} groups and events near you on LocalHive. Free to join, suburb-level privacy, adults 18+.`}
+        path={path}
+        items={listedItems}
       />
       <h1 className="text-2xl font-extrabold text-[#0F6B5C]">{label} near you</h1>
       {card && (
