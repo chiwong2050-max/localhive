@@ -2,7 +2,7 @@ import Link from 'next/link';
 import sql from '@/app/api/utils/sql';
 import { pageMetadata } from '@/lib/seo';
 import { BreadcrumbJsonLd } from '@/components/json-ld';
-import { PAGE_SIZE } from '@/lib/constants';
+import { PAGE_SIZE, GROUP_CATEGORIES } from '@/lib/constants';
 
 export const revalidate = 300;
 
@@ -11,10 +11,17 @@ type Props = { params: Promise<{ category: string }> };
 export async function generateMetadata({ params }: Props) {
   const { category } = await params;
   const label = decodeURIComponent(category);
+
+  // Canonicalize to a stable form; categories are compared case-insensitively
+  // against the known GROUP_CATEGORIES (which mirrors INTERESTS).
+  const canonicalLabel = GROUP_CATEGORIES.find(
+    (i) => i.toLowerCase() === label.toLowerCase()
+  ) || label;
+
   return pageMetadata({
-    title: `${label} groups near you | LocalHive`,
-    description: `Browse ${label.toLowerCase()} groups near you. Free to join, suburb-level privacy, adults 18+.`,
-    path: `/groups/category/${category}`,
+    title: `${canonicalLabel} groups near you | LocalHive`,
+    description: `Browse ${canonicalLabel.toLowerCase()} groups near you. Free to join, suburb-level privacy, adults 18+.`,
+    path: `/groups/category/${canonicalLabel}`,
   });
 }
 

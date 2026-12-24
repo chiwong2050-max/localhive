@@ -13,20 +13,29 @@ type Props = { params: Promise<{ interest: string }> };
 export async function generateMetadata({ params }: Props) {
   const { interest } = await params;
   const label = decodeURIComponent(interest);
-  const path = `/interests/${encodeURIComponent(label)}`;
-  const slug = pieSlug(`/interests/${interest}`);
+
+  // Canonicalize to the properly-cased interest name from the constants list.
+  // This ensures Google selects one canonical URL and does not flag
+  // "Duplicate without user-selected canonical" for case-variant paths.
+  const canonicalInterest = INTERESTS.find(
+    (i) => i.toLowerCase() === label.toLowerCase()
+  );
+  const canonicalLabel = canonicalInterest || label;
+
+  const path = `/interests/${encodeURIComponent(canonicalInterest || label)}`;
+  const slug = pieSlug(`/interests/${canonicalInterest || label}`);
   const manifest = await getPieManifest();
   const hasCard = Boolean(manifest && slug in manifest);
   return pageMetadata({
-    title: `${label} groups and events | LocalHive`,
-    description: `Find ${label.toLowerCase()} groups and events near you on LocalHive. Free to join, suburb-level privacy, adults 18+.`,
+    title: `${canonicalLabel} groups and events | LocalHive`,
+    description: `Find ${canonicalLabel.toLowerCase()} groups and events near you on LocalHive. Free to join, suburb-level privacy, adults 18+.`,
     path,
     ogImage: hasCard
       ? {
           url: pieOgUrl(slug),
           width: 1200,
           height: 630,
-          alt: `${label} groups and events on LocalHive`,
+          alt: `${canonicalLabel} groups and events on LocalHive`,
         }
       : undefined,
   });

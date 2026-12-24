@@ -2,7 +2,7 @@ import Link from 'next/link';
 import sql from '@/app/api/utils/sql';
 import { pageMetadata } from '@/lib/seo';
 import { BreadcrumbJsonLd } from '@/components/json-ld';
-import { PAGE_SIZE } from '@/lib/constants';
+import { PAGE_SIZE, EVENT_CATEGORIES } from '@/lib/constants';
 
 export const revalidate = 300;
 
@@ -11,10 +11,16 @@ type Props = { params: Promise<{ category: string }> };
 export async function generateMetadata({ params }: Props) {
   const { category } = await params;
   const label = decodeURIComponent(category);
+
+  // Canonicalize to a stable form; categories mirror INTERESTS
+  const canonicalLabel = EVENT_CATEGORIES.find(
+    (i) => i.toLowerCase() === label.toLowerCase()
+  ) || label;
+
   return pageMetadata({
-    title: `${label} events near you | LocalHive`,
-    description: `Browse ${label.toLowerCase()} events near you. RSVP free, meet in public places, adults 18+.`,
-    path: `/events/category/${category}`,
+    title: `${canonicalLabel} events near you | LocalHive`,
+    description: `Browse ${canonicalLabel.toLowerCase()} events near you. RSVP free, meet in public places, adults 18+.`,
+    path: `/events/category/${canonicalLabel}`,
   });
 }
 
