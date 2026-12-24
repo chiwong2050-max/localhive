@@ -236,6 +236,23 @@ export default function HomePage() {
         )}
       </section>
 
+      <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+        <Link
+          href="/browse"
+          className="rounded-2xl border border-[#eee2c8] bg-white p-4 hover:border-[#0F6B5C] transition-colors"
+        >
+          <h3 className="font-bold text-[#0F6B5C]">Browse</h3>
+          <p className="mt-1 text-sm text-gray-600">All sections in one place: groups, events, people, guidelines, FAQ and more.</p>
+        </Link>
+        <Link
+          href="/interests"
+          className="rounded-2xl border border-[#eee2c8] bg-white p-4 hover:border-[#0F6B5C] transition-colors"
+        >
+          <h3 className="font-bold text-[#0F6B5C]">Interests</h3>
+          <p className="mt-1 text-sm text-gray-600">Choose from 20 interests to find groups and events you love.</p>
+        </Link>
+      </section>
+
       <section className="rounded-2xl border border-[#eee2c8] bg-[#fffaf0] p-6 sm:p-8">
         <h2 className="text-2xl font-bold text-[#0F6B5C]">What is LocalHive?</h2>
         <p className="mt-2 text-sm text-gray-700">

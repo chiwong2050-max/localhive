@@ -49,6 +49,8 @@ const MENU_LINKS = [
   { href: '/privacy', label: 'Privacy Policy' },
   { href: '/contact', label: 'Contact' },
   { href: '/admin', label: 'Admin dashboard' },
+  { href: '/browse', label: 'Browse' },
+  { href: '/interests', label: 'Interests' },
 ];
 
 export function Header() {
