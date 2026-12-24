@@ -8,10 +8,16 @@ import { BreadcrumbJsonLd } from '@/components/json-ld';
 
 export const revalidate = 300;
 
-export async function metadata() {
+export async function generateMetadata() {
   const manifest = await getPieManifest();
+  const built = buildPageMetadata(manifest);
 
-  return buildPageMetadata(manifest);
+  return pageMetadata({
+    title: built.title,
+    description: built.description,
+    path: '/interests',
+    ogImage: built.ogImage,
+  });
 }
 
 export default async function InterestsPage() {
