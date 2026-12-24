@@ -67,6 +67,29 @@ export function Header() {
           <span className="inline-block h-7 w-7 rounded-full bg-[#F7B32B]" aria-hidden />
           LocalHive
         </Link>
+        <div className="flex items-center gap-2 text-sm">
+          <Link
+            href="/browse"
+            className="relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[15px] font-medium text-[#0F6B5C] hover:bg-[#F7B32B]/10 transition-colors"
+            title="Browse all sections"
+          >
+            <span className="material-icons text-[12px]">explore</span> Browse
+          </Link>
+          <Link
+            href="/groups"
+            className="relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[15px] font-medium text-[#0F6B5C] hover:bg-[#F7B32B]/10 transition-colors"
+            title="View local groups"
+          >
+            <span className="material-icons text-[12px]">community</span> Groups
+          </Link>
+          <Link
+            href="/events"
+            className="relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[15px] font-medium text-[#0F6B5C] hover:bg-[#F7B32B]/10 transition-colors"
+            title="View local events"
+          >
+            <span className="material-icons text-[12px]">event</span> Events
+          </Link>
+        </div>
         <div className="flex items-center gap-3">
           {name ? (
             <span className="hidden text-sm text-gray-700 sm:inline">
