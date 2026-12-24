@@ -10,6 +10,7 @@ import { NotificationsBell } from '@/components/notifications-bell';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { LargerTextToggle } from '@/components/accessibility';
 import { MESSAGES_ENABLED } from '@/lib/features';
+import { FALLBACK_SISTER_APPS, type SisterApp } from '@/lib/sister-apps';
 
 function useUnreadCount(enabled: boolean) {
   const { data } = useQuery<{ unread: number }>({
@@ -239,7 +240,8 @@ export function FeedbackForm({ page }: { page: string }) {
   );
 }
 
-export function Footer({ page }: { page: string }) {
+export function Footer({ page, sisters }: { page: string; sisters?: SisterApp[] }) {
+  const sisterApps = (sisters && sisters.length > 0 ? sisters : FALLBACK_SISTER_APPS).slice(0, 5);
   return (
     <footer className="mt-10 border-t border-[#eee2c8] bg-[#fffaf0]">
       <div className="mx-auto max-w-5xl px-4 py-6 pb-24 md:pb-6">
@@ -267,25 +269,26 @@ export function Footer({ page }: { page: string }) {
           </Link>
         </div>
         <FeedbackForm page={page} />
-        <nav aria-label="Related free apps" className="mt-4 text-xs text-gray-500 print:hidden">
-          <span>Related free apps: </span>
-          <a href="https://localeventfinder.community/" className="underline">
-            EventBeacon
-          </a>{' '}
-          — free local events directory{' · '}
-          <a href="https://kindnessnearme.org/" className="underline">
-            KindnessNearMe
-          </a>{' '}
-          — community help and volunteer directory{' · '}
-          <a href="https://groopza.com/" className="underline">
-            Groopza
-          </a>{' '}
-          — plan a pizza outing with friends{' · '}
-          <a href="https://opencare.help/" className="underline">
-            OpenCare.help
-          </a>{' '}
-          — free and low-cost help near you
-        </nav>
+        {sisterApps.length > 0 && (
+          <nav aria-label="More helpful apps from us" className="mt-6 print:hidden">
+            <h2 className="text-sm font-bold text-[#0F6B5C]">More helpful apps from us</h2>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+              {sisterApps.map((app) => (
+                <li key={app.domain}>
+                  <a
+                    href={app.url}
+                    className="block min-h-[44px] rounded-xl border border-[#eee2c8] bg-white px-4 py-3 hover:border-[#F7B32B]"
+                  >
+                    <span className="block font-bold text-[#0F6B5C] underline">{app.name}</span>
+                    {app.description && (
+                      <span className="mt-1 block text-sm text-gray-700">{app.description}</span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <p className="mt-4 text-xs text-gray-500">
           LocalHive — free, friendly and privacy-first. For adults 18 and over. Meet in public
           places.

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { AppShell } from '@/components/app-shell';
 import { pageMetadata } from '@/lib/seo';
+import { getSisterApps } from '@/lib/sister-apps';
 
 export const metadata: Metadata = pageMetadata({
   title: 'LocalHive — Find your people nearby',
@@ -9,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: '/',
 });
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <AppShell>{children}</AppShell>;
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const sisters = await getSisterApps();
+  return <AppShell sisters={sisters}>{children}</AppShell>;
 }
