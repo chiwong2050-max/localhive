@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata({
     title: `Groups and events near ${sub} | LocalHive`,
     description: `Public groups and upcoming events near ${sub}, ${s}, ${c}. Free to join, suburb-level privacy, adults 18+.`,
-    path: `/near/${country}/${state}/${suburb}`,
+    path: `/near/${encodeURIComponent(c.toLowerCase())}/${encodeURIComponent(s.toLowerCase())}/${encodeURIComponent(sub.toLowerCase())}`,
   });
 }
 
@@ -25,6 +25,9 @@ export default async function AreaPage({ params }: Props) {
   const c = decodeURIComponent(country);
   const s = decodeURIComponent(state);
   const sub = decodeURIComponent(suburb);
+  const cPath = encodeURIComponent(c.toLowerCase());
+  const sPath = encodeURIComponent(s.toLowerCase());
+  const subPath = encodeURIComponent(sub.toLowerCase());
 
   let groups: { slug: string; name: string; member_count: number }[] = [];
   let events: { slug: string; title: string; start_at: string; going_count: number }[] = [];
@@ -59,9 +62,9 @@ export default async function AreaPage({ params }: Props) {
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', path: '/' },
-          { name: c, path: `/near/${country}` },
-          { name: s, path: `/near/${country}/${state}` },
-          { name: sub, path: `/near/${country}/${state}/${suburb}` },
+          { name: c, path: `/near/${cPath}` },
+          { name: s, path: `/near/${cPath}/${sPath}` },
+          { name: sub, path: `/near/${cPath}/${sPath}/${subPath}` },
         ]}
       />
       <h1 className="text-2xl font-extrabold text-[#0F6B5C]">Groups and events near {sub}</h1>

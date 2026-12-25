@@ -76,6 +76,22 @@ describe('sitemap.xml output', () => {
     }
   });
 
+  it('only lists interest pages that have public groups or upcoming events', async () => {
+    mock.__setRows((text) => {
+      if (text.includes('SELECT DISTINCT category FROM groups')) return [{ category: 'Crafts' }];
+      if (text.includes('SELECT DISTINCT category FROM events')) {
+        return [{ category: 'Board games' }];
+      }
+      return [];
+    });
+    const urls = await sitemap();
+    const all = urls as { url: string }[];
+    expect(all.some((u) => u.url.endsWith('/interests/Crafts'))).toBe(true);
+    expect(all.some((u) => u.url.endsWith('/interests/Board%20games'))).toBe(true);
+    expect(all.some((u) => u.url.endsWith('/interests/Pets'))).toBe(false);
+    expect(all.some((u) => u.url.endsWith('/interests/Languages'))).toBe(false);
+  });
+
   it('caps at 5,000 URLs', async () => {
     mock.__setRows((text) => {
       if (text.includes('FROM groups')) {

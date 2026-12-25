@@ -19,14 +19,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/contact`, changeFrequency: 'yearly', priority: 0.3 },
   ];
 
-  // Interest pages — one per known interest
-  const interestUrls: MetadataRoute.Sitemap = INTERESTS.map((i) => ({
-    url: `${SITE_URL}/interests/${encodeURIComponent(i)}`,
-    changeFrequency: 'weekly' as const,
-    priority: 0.6,
-  }));
-
   try {
+    const groupCategories =
+      await sql`SELECT DISTINCT category FROM groups WHERE visibility = 'public' AND category IS NOT NULL`;
+    const eventCategories =
+      await sql`SELECT DISTINCT category FROM events WHERE status = 'published' AND start_at > NOW() AND category IS NOT NULL`;
+    const activeInterests = new Set(
+      [...groupCategories, ...eventCategories]
+        .map((row) => String(row.category ?? ''))
+        .filter(Boolean)
+    );
+
+    // Interest pages without any public groups or upcoming events are noindex,
+    // so only list the ones that actually have content.
+    const interestUrls: MetadataRoute.Sitemap = INTERESTS.filter((i) =>
+      activeInterests.has(i)
+    ).map((i) => ({
+      url: `${SITE_URL}/interests/${encodeURIComponent(i)}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    }));
+
     const groups =
       await sql`SELECT slug, created_at FROM groups WHERE visibility = 'public' ORDER BY created_at DESC LIMIT 2000`;
     const events =
@@ -50,6 +63,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       SITEMAP_URL_LIMIT
     );
   } catch {
-    return [...staticPages, ...interestUrls].slice(0, SITEMAP_URL_LIMIT);
+    return staticPages.slice(0, SITEMAP_URL_LIMIT);
   }
 }

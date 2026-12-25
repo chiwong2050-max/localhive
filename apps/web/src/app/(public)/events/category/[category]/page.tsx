@@ -8,25 +8,25 @@ export const revalidate = 300;
 
 type Props = { params: Promise<{ category: string }> };
 
+function canonicalCategoryLabel(raw: string): string {
+  const label = decodeURIComponent(raw);
+  return EVENT_CATEGORIES.find((i) => i.toLowerCase() === label.toLowerCase()) || label;
+}
+
 export async function generateMetadata({ params }: Props) {
   const { category } = await params;
-  const label = decodeURIComponent(category);
-
-  // Canonicalize to a stable form; categories mirror INTERESTS
-  const canonicalLabel = EVENT_CATEGORIES.find(
-    (i) => i.toLowerCase() === label.toLowerCase()
-  ) || label;
+  const label = canonicalCategoryLabel(category);
 
   return pageMetadata({
-    title: `${canonicalLabel} events near you | LocalHive`,
-    description: `Browse ${canonicalLabel.toLowerCase()} events near you. RSVP free, meet in public places, adults 18+.`,
-    path: `/events/category/${canonicalLabel}`,
+    title: `${label} events near you | LocalHive`,
+    description: `Browse ${label.toLowerCase()} events near you. RSVP free, meet in public places, adults 18+.`,
+    path: `/events/category/${encodeURIComponent(label)}`,
   });
 }
 
 export default async function EventCategoryPage({ params }: Props) {
   const { category } = await params;
-  const label = decodeURIComponent(category);
+  const label = canonicalCategoryLabel(category);
 
   let events: {
     slug: string;
@@ -67,7 +67,7 @@ export default async function EventCategoryPage({ params }: Props) {
         items={[
           { name: 'Home', path: '/' },
           { name: 'Events', path: '/events' },
-          { name: label, path: `/events/category/${category}` },
+          { name: label, path: `/events/category/${encodeURIComponent(label)}` },
         ]}
       />
       <h1 className="text-2xl font-extrabold text-[#0F6B5C]">{label} events</h1>

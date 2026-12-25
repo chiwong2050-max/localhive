@@ -8,26 +8,25 @@ export const revalidate = 300;
 
 type Props = { params: Promise<{ category: string }> };
 
+function canonicalCategoryLabel(raw: string): string {
+  const label = decodeURIComponent(raw);
+  return GROUP_CATEGORIES.find((i) => i.toLowerCase() === label.toLowerCase()) || label;
+}
+
 export async function generateMetadata({ params }: Props) {
   const { category } = await params;
-  const label = decodeURIComponent(category);
-
-  // Canonicalize to a stable form; categories are compared case-insensitively
-  // against the known GROUP_CATEGORIES (which mirrors INTERESTS).
-  const canonicalLabel = GROUP_CATEGORIES.find(
-    (i) => i.toLowerCase() === label.toLowerCase()
-  ) || label;
+  const label = canonicalCategoryLabel(category);
 
   return pageMetadata({
-    title: `${canonicalLabel} groups near you | LocalHive`,
-    description: `Browse ${canonicalLabel.toLowerCase()} groups near you. Free to join, suburb-level privacy, adults 18+.`,
-    path: `/groups/category/${canonicalLabel}`,
+    title: `${label} groups near you | LocalHive`,
+    description: `Browse ${label.toLowerCase()} groups near you. Free to join, suburb-level privacy, adults 18+.`,
+    path: `/groups/category/${encodeURIComponent(label)}`,
   });
 }
 
 export default async function GroupCategoryPage({ params }: Props) {
   const { category } = await params;
-  const label = decodeURIComponent(category);
+  const label = canonicalCategoryLabel(category);
 
   let groups: { slug: string; name: string; suburb: string; member_count: number }[] = [];
   let total = 0;
@@ -62,7 +61,7 @@ export default async function GroupCategoryPage({ params }: Props) {
         items={[
           { name: 'Home', path: '/' },
           { name: 'Groups', path: '/groups' },
-          { name: label, path: `/groups/category/${category}` },
+          { name: label, path: `/groups/category/${encodeURIComponent(label)}` },
         ]}
       />
       <h1 className="text-2xl font-extrabold text-[#0F6B5C]">{label} groups</h1>

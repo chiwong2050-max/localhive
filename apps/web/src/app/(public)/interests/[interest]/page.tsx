@@ -10,32 +10,29 @@ export const revalidate = 300;
 
 type Props = { params: Promise<{ interest: string }> };
 
+/** Resolve case-variant interest paths to the properly-cased interest name. */
+function canonicalInterestLabel(raw: string): string {
+  const label = decodeURIComponent(raw);
+  return INTERESTS.find((i) => i.toLowerCase() === label.toLowerCase()) || label;
+}
+
 export async function generateMetadata({ params }: Props) {
   const { interest } = await params;
-  const label = decodeURIComponent(interest);
-
-  // Canonicalize to the properly-cased interest name from the constants list.
-  // This ensures Google selects one canonical URL and does not flag
-  // "Duplicate without user-selected canonical" for case-variant paths.
-  const canonicalInterest = INTERESTS.find(
-    (i) => i.toLowerCase() === label.toLowerCase()
-  );
-  const canonicalLabel = canonicalInterest || label;
-
-  const path = `/interests/${encodeURIComponent(canonicalInterest || label)}`;
-  const slug = pieSlug(`/interests/${canonicalInterest || label}`);
+  const label = canonicalInterestLabel(interest);
+  const path = `/interests/${encodeURIComponent(label)}`;
+  const slug = pieSlug(`/interests/${label}`);
   const manifest = await getPieManifest();
   const hasCard = Boolean(manifest && slug in manifest);
   return pageMetadata({
-    title: `${canonicalLabel} groups and events | LocalHive`,
-    description: `Find ${canonicalLabel.toLowerCase()} groups and events near you on LocalHive. Free to join, suburb-level privacy, adults 18+.`,
+    title: `${label} groups and events | LocalHive`,
+    description: `Find ${label.toLowerCase()} groups and events near you on LocalHive. Free to join, suburb-level privacy, adults 18+.`,
     path,
     ogImage: hasCard
       ? {
           url: pieOgUrl(slug),
           width: 1200,
           height: 630,
-          alt: `${canonicalLabel} groups and events on LocalHive`,
+          alt: `${label} groups and events on LocalHive`,
         }
       : undefined,
   });
@@ -43,11 +40,11 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function InterestPage({ params }: Props) {
   const { interest } = await params;
-  const label = decodeURIComponent(interest);
+  const label = canonicalInterestLabel(interest);
   const path = `/interests/${encodeURIComponent(label)}`;
 
   // Server-rendered illustrated header image, only when its card exists.
-  const slug = pieSlug(`/interests/${interest}`);
+  const slug = pieSlug(`/interests/${label}`);
   const manifest = await getPieManifest();
   const card = manifest?.[slug];
 
